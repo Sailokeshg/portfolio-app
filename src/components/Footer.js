@@ -1,24 +1,13 @@
 import React from "react";
 import { personalInfo } from "../data/portfolio";
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  return (
-    <footer className="container-page">
-      <div className="flex flex-wrap justify-between gap-3 border-t border-line pb-10 pt-6 text-sm text-muted">
-        <p>
-          © {currentYear} {personalInfo.name}
-        </p>
-        <p>
-          New Jersey ·{" "}
-          <a href={`tel:${personalInfo.phone}`} className="hover:text-cobalt">
-            {personalInfo.phone}
-          </a>
-        </p>
-      </div>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="container-page flex flex-wrap justify-between gap-x-6 gap-y-2 pb-11 pt-9 text-[13px] text-mute">
+    <p>
+      © {new Date().getFullYear()} {personalInfo.name}
+    </p>
+    <p className="font-mono">{personalInfo.location}</p>
+  </footer>
+);
 
 export default Footer;
