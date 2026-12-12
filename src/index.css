@@ -5,58 +5,110 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-  }
-
-  a {
-    @apply transition-colors;
+    @apply bg-night font-sans text-snow antialiased;
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-cobalt;
+    @apply outline outline-2 outline-offset-2 outline-volt;
   }
 
   ::selection {
-    @apply bg-cobalt text-white;
+    @apply bg-volt text-night;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-8 lg:px-14;
-  }
-
-  .display-title {
-    @apply font-serif text-[clamp(2.75rem,6vw,5rem)] font-normal leading-none;
+    @apply mx-auto w-full max-w-[1360px] px-[clamp(16px,3vw,40px)];
   }
 
   .eyebrow {
-    @apply text-[13px] font-semibold uppercase tracking-[0.08em] text-muted;
+    @apply font-mono text-[13px] text-volt;
   }
 
-  .text-link {
-    @apply underline decoration-[#A9AEBB] underline-offset-4 hover:text-cobalt hover:decoration-cobalt;
+  .label {
+    @apply font-mono text-[13px] text-mute;
   }
 
-  .btn-solid {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-white hover:bg-cobalt disabled:cursor-not-allowed disabled:opacity-60;
+  .section-title {
+    @apply text-[clamp(32px,4.4vw,68px)] font-bold leading-[1.02] tracking-[-0.035em];
   }
 
-  .btn-outline {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink px-6 text-[15px] font-medium hover:border-cobalt hover:text-cobalt;
+  .card {
+    @apply min-w-0 rounded-3xl border border-hair bg-panel;
   }
 
-  .chip-link {
-    @apply inline-flex min-h-[44px] items-center rounded-full border border-[#A9AEBB] px-[18px] text-base hover:border-cobalt hover:text-cobalt;
+  .btn-volt {
+    @apply flex items-center gap-2 rounded-full bg-volt px-7 py-4 font-bold text-night transition-colors hover:bg-[#D4F77F];
   }
 
-  .field {
-    @apply w-full rounded-lg border border-line bg-white px-3.5 py-3 text-base text-ink outline-none placeholder:text-[#8A8D96];
-    @apply focus:border-cobalt focus:ring-2 focus:ring-cobalt/20;
+  .btn-ghost {
+    @apply rounded-full border border-rule px-7 py-[15px] font-semibold transition-colors hover:border-volt hover:text-volt;
+  }
+
+  .link {
+    @apply py-2.5 text-[15px] font-semibold underline decoration-1 underline-offset-[3px] transition-colors hover:text-volt;
+  }
+
+  /* Cards tip toward the pointer on hover. */
+  .lift {
+    transition: transform 0.35s ease;
+  }
+  .lift:hover {
+    transform: perspective(900px) rotateX(4deg) rotateY(-5deg) translateY(-8px);
+  }
+
+  /* The tilted run file flattens on hover so it can be read. */
+  .code3d {
+    transform: rotateY(14deg) rotateX(5deg);
+    transform-origin: left center;
+    transition: transform 0.6s ease;
+  }
+  .code3d:hover {
+    transform: none;
+  }
+
+  /* Extruded "20×". */
+  .x3d {
+    text-shadow: 1px 1px 0 #6e8c2a, 2px 2px 0 #6e8c2a, 3px 3px 0 #6e8c2a,
+      4px 4px 0 #6e8c2a, 5px 5px 0 #5c7622, 6px 6px 0 #5c7622,
+      7px 7px 0 #5c7622, 8px 8px 0 #4a601b, 9px 9px 0 #4a601b,
+      10px 10px 0 #4a601b, 11px 11px 0 #3a4c14, 12px 12px 0 #3a4c14;
+  }
+
+  /* Isometric agent stack. */
+  .iso {
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-40deg);
+    animation: isospin 14s ease-in-out infinite alternate;
+  }
+
+  .scoreboard {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .scoreboard th,
+  .scoreboard td {
+    @apply border-b border-seam py-3.5 pr-3 text-left align-middle font-normal;
+  }
+  .scoreboard thead th {
+    @apply border-rule font-mono text-xs text-mute;
+  }
+  .scoreboard tbody tr:last-child th,
+  .scoreboard tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+@keyframes isospin {
+  from {
+    transform: rotateX(58deg) rotateZ(-52deg);
+  }
+  to {
+    transform: rotateX(58deg) rotateZ(-28deg);
   }
 }
 
@@ -65,11 +117,17 @@
     scroll-behavior: auto;
   }
 
+  .iso {
+    animation: none;
+  }
+
+  .lift:hover {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }

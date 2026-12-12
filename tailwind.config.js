@@ -4,25 +4,27 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter Tight", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["Instrument Serif", "Georgia", "serif"],
-        mono: ["ui-monospace", "Menlo", "monospace"],
+        sans: ["Schibsted Grotesk", "system-ui", "sans-serif"],
+        mono: ["Fragment Mono", "ui-monospace", "monospace"],
       },
       colors: {
-        paper: "#F4F5F7",
-        ink: "#111318",
-        muted: "#5A5D66",
-        line: "#D9DBE1",
-        mist: "#E6E8EE",
-        cobalt: {
-          DEFAULT: "#2B3FE0",
-          soft: "#DCE1FF",
-          rule: "#8C98F0",
-          code: "#9AA6FF",
+        night: "#07080A", // page ground
+        panel: "#0D0F12", // cards
+        track: "#15181D", // empty bar tracks
+        code: "#111318",
+        hair: "#1B1E24", // card and section borders
+        seam: "#23272E", // row dividers
+        edge: "#2E333B",
+        rule: "#4A505B", // button outlines, "before" bars
+        dull: "#5B6270",
+        mute: "#9BA1AC", // secondary text
+        soft: "#C9CDD4", // body text on dark
+        snow: "#ECEEF1", // primary text
+        volt: {
+          DEFAULT: "#C6F35E",
+          ink: "#1F2610", // text on volt
+          label: "#2F3A12",
         },
-      },
-      boxShadow: {
-        float: "0 1px 2px rgba(17,19,24,0.06), 0 12px 32px rgba(17,19,24,0.08)",
       },
     },
   },
